@@ -38,12 +38,12 @@ cpSync(kvSource, kvTarget, { recursive: true });
 
 writeFileSync(
   join(siteDir, "robots.txt"),
-  `User-agent: *\nAllow: /\n\nSitemap: http://redirects.kineticgain.com/sitemap.xml\n`,
+  `User-agent: *\nAllow: /\n\nSitemap: https://redirects.kineticgain.com/sitemap.xml\n`,
   "utf8"
 );
 
 writeFileSync(
   join(siteDir, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>http://redirects.kineticgain.com/</loc></url>\n  <url><loc>http://redirects.kineticgain.com/redirect-lane/</loc></url>\n  <url><loc>http://redirects.kineticgain.com/migration-risk/</loc></url>\n  <url><loc>http://redirects.kineticgain.com/verification/</loc></url>\n  <url><loc>http://redirects.kineticgain.com/docs/</loc></url>\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://redirects.kineticgain.com/</loc></url>\n  <url><loc>https://redirects.kineticgain.com/redirect-lane/</loc></url>\n  <url><loc>https://redirects.kineticgain.com/migration-risk/</loc></url>\n  <url><loc>https://redirects.kineticgain.com/verification/</loc></url>\n  <url><loc>https://redirects.kineticgain.com/docs/</loc></url>\n</urlset>\n`,
   "utf8"
 );
