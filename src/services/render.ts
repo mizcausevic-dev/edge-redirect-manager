@@ -20,6 +20,9 @@ function layout(title: string, activePath: string, body: string) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${title}</title>
+    <meta name="description" content="Sample edge redirect manager: redirect maps, campaign rewrites, cache classes and migration risk on one page, built on modeled data." />
+    <link rel="canonical" href="https://redirects.kineticgain.com${activePath === "/" ? "/" : `${activePath}/`}" />
+    <link rel="icon" href="data:," />
     <style>
       :root {
         --bg: #07111d;
@@ -44,6 +47,9 @@ function layout(title: string, activePath: string, body: string) {
           linear-gradient(180deg, #05101b 0%, var(--bg) 100%);
       }
       a { color: inherit; text-decoration: none; }
+      @media (max-width: 900px) { .table { display: block; overflow-x: auto; } }
+      .section > *, .cols-2 > *, .metrics > * { min-width: 0; }
+      code { overflow-wrap: anywhere; }
       .shell { max-width: 1280px; margin: 0 auto; padding: 28px 28px 40px; }
       .topbar {
         display: flex;
@@ -81,6 +87,8 @@ function layout(title: string, activePath: string, body: string) {
         background: linear-gradient(135deg, rgba(99, 192, 255, 0.95), rgba(101, 119, 255, 0.92));
         border-color: transparent; color: white; box-shadow: 0 10px 24px rgba(72, 129, 255, 0.32);
       }
+      .sample-note { margin: 20px 0 0; padding: 12px 16px; border: 1px solid var(--watch); border-radius: 14px; font-size: 14px; line-height: 1.5; }
+      .sample-note a { text-decoration: underline; }
       .hero {
         margin-top: 24px; padding: 30px 30px 34px; border-radius: 30px;
         border: 1px solid var(--line);
@@ -158,10 +166,12 @@ function layout(title: string, activePath: string, body: string) {
         </div>
         <nav>${nav}</nav>
       </header>
+      <p class="sample-note"><strong>Sample data.</strong> Rules, routes, counts and risk ratings are modeled for illustration. They describe no real site. <a href="https://kineticgain.com/contact/">Talk to Kinetic Gain about a migration</a></p>
       ${body}
       <footer class="site-footer">
-        <a href="http://redirects.kineticgain.com/">redirects.kineticgain.com</a>
+        <a href="https://redirects.kineticgain.com/">redirects.kineticgain.com</a>
         <a href="https://kineticgain.com/">Kinetic Gain</a>
+        <a href="https://kineticgain.com/contact/">Contact us</a>
         <a href="https://portfolio.kineticgain.com/">Portfolio</a>
         <a href="https://github.com/mizcausevic-dev/edge-redirect-manager">GitHub</a>
         <a href="/docs">Docs</a>
@@ -180,24 +190,19 @@ function productDepthSection() {
         <p class="section-copy">The product keeps redirect rules, cache behavior, campaign rewrites, and migration risk visible in one board-readable surface so site changes do not silently break attribution, search equity, paid traffic, or buyer trust.</p>
         <div class="depth-grid">
           <div class="depth-card story">
-            <p class="eyebrow">SaaS go-to-market analyst lens</p>
+            <p class="eyebrow">For marketing teams</p>
             <h3>Protects demand capture during migrations and campaign changes.</h3>
             <p>Marketing can see which routes preserve branded traffic, paid campaign paths, trial flows, partner links, and high-intent landing pages before a launch turns into broken measurement or lost pipeline.</p>
           </div>
           <div class="depth-card">
-            <p class="eyebrow">SaaS value architect lens</p>
+            <p class="eyebrow">Business risk</p>
             <h3>Connects technical URL hygiene to measurable business risk.</h3>
             <p>The surface frames redirects as revenue infrastructure: fewer dead ends, cleaner attribution, stronger SEO continuity, and less platform toil when web properties, CMS paths, and campaign routes change.</p>
           </div>
           <div class="depth-card">
             <p class="eyebrow">Technical proof</p>
             <h3>Models redirect intent, cache posture, migration risk, and JSON outputs.</h3>
-            <p>Engineers can inspect the rule table, migration-risk register, cache classes, API outputs, smoke checks, and prerendered static site instead of treating the page as a thin marketing wrapper.</p>
-          </div>
-          <div class="depth-card">
-            <p class="eyebrow">What these repos have in common</p>
-            <h3>They turn hidden platform operations into operator-safe decision surfaces.</h3>
-            <p>Across Kinetic Gain, each repo makes an invisible failure mode explicit, attaches it to a buyer-readable outcome, and gives both technical and non-technical reviewers a concrete artifact to inspect.</p>
+            <p>Engineers can inspect the rule table, migration-risk register, cache classes, API outputs, smoke checks, and prerendered static site in the public repository.</p>
           </div>
         </div>
       </article>
@@ -209,8 +214,8 @@ function operatingWorkflowSection() {
     <section class="section">
       <article class="panel">
         <p class="eyebrow">Operating workflow</p>
-        <h2 class="section-title">The page explains who should act, what breaks, and how the redirect map proves the fix.</h2>
-        <p class="section-copy">A useful redirect system has to speak to SEO, RevOps, platform engineering, and executives at once. This section makes the handoff explicit so reviewers can understand the product without reading the source code first.</p>
+        <h2 class="section-title">Who acts, what breaks, and what the redirect map shows.</h2>
+        <p class="section-copy">SEO, RevOps, platform engineering and executives each need a clear handoff before, during and after a release.</p>
         <div class="workflow-grid" style="margin-top: 18px;">
           <div class="workflow-card">
             <p class="eyebrow">Before launch</p>
@@ -235,7 +240,7 @@ function operatingWorkflowSection() {
 export function renderOverview() {
   const stats = summary();
   const cacheList = cacheRules()
-    .map((rule) => `<li><strong>${rule.pattern}</strong> — ${rule.rationale}</li>`)
+    .map((rule) => `<li><strong>${rule.pattern}</strong>: ${rule.rationale}</li>`)
     .join("");
 
   const body = `
@@ -310,7 +315,7 @@ export function renderRedirectLane() {
       <article class="panel">
         <p class="eyebrow">Redirect Rules</p>
         <h2 class="section-title">Rule posture by path, cache behavior, and risk.</h2>
-        <table class="table">
+        <table class="table" tabindex="0">
           <thead>
             <tr>
               <th>Source</th>
@@ -352,7 +357,7 @@ export function renderMigrationRisk() {
       <article class="panel">
         <p class="eyebrow">Risk Register</p>
         <h2 class="section-title">Route groups that need migration discipline first.</h2>
-        <table class="table">
+        <table class="table" tabindex="0">
           <thead>
             <tr>
               <th>Route Group</th>
