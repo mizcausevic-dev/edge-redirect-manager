@@ -16,6 +16,18 @@ const siteDir = join(process.cwd(), "site");
 
 mkdirSync(siteDir, { recursive: true });
 
+const descriptions: Record<string, string> = {
+  "redirect-lane/index.html": "Sample redirect and rewrite rules with owner and cache class, on modeled data.",
+  "migration-risk/index.html": "Migration risks for the sample redirect map, with severity and next action.",
+  "verification/index.html": "What this demonstration does and does not claim about its modeled redirect data.",
+  "docs/index.html": "Routes and JSON payloads of the Edge Redirect Manager sample.",
+};
+
+function describe(route: string, html: string) {
+  const text = descriptions[route.replace(/\\/g, "/")];
+  return text ? html.replace(/((?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*"/g, `$1${text}"`) : html;
+}
+
 const routes = [
   { path: "404.html", content: renderNotFound() },
   { path: "index.html", content: renderOverview() },
@@ -28,7 +40,7 @@ const routes = [
 for (const route of routes) {
   const output = join(siteDir, route.path);
   mkdirSync(join(output, ".."), { recursive: true });
-  writeFileSync(output, route.content, "utf8");
+  writeFileSync(output, describe(route.path, route.content), "utf8");
 }
 
 const apis: Record<string, unknown> = {
