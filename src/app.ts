@@ -18,12 +18,12 @@ app.get("/migration-risk", (_req, res) => res.type("html").send(renderMigrationR
 app.get("/verification", (_req, res) => res.type("html").send(renderVerification()));
 app.get("/docs", (_req, res) => res.type("html").send(renderDocs()));
 
-app.get("/api/dashboard/summary", (_req, res) => res.json(summary()));
-app.get("/api/redirect-lane", (_req, res) => res.json(redirectLane()));
-app.get("/api/cache-rules", (_req, res) => res.json(cacheRules()));
-app.get("/api/migration-risk", (_req, res) => res.json(migrationRisk()));
-app.get("/api/verification", (_req, res) => res.json(verification()));
-app.get("/api/sample", (_req, res) => res.json(payload()));
+app.get(["/api/dashboard/summary", "/api/dashboard/summary.json"], (_req, res) => res.json(summary()));
+app.get(["/api/redirect-lane", "/api/redirect-lane.json"], (_req, res) => res.json(redirectLane()));
+app.get(["/api/cache-rules", "/api/cache-rules.json"], (_req, res) => res.json(cacheRules()));
+app.get(["/api/migration-risk", "/api/migration-risk.json"], (_req, res) => res.json(migrationRisk()));
+app.get(["/api/verification", "/api/verification.json"], (_req, res) => res.json(verification()));
+app.get(["/api/sample", "/api/sample.json"], (_req, res) => res.json(payload()));
 
 if (require.main === module) {
   app.listen(port, "127.0.0.1", () => {
