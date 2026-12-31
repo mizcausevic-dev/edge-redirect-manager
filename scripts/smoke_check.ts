@@ -14,7 +14,13 @@ const routes = [
   "/api/cache-rules",
   "/api/migration-risk",
   "/api/verification",
-  "/api/sample"
+  "/api/sample",
+  "/api/dashboard/summary.json",
+  "/api/redirect-lane.json",
+  "/api/cache-rules.json",
+  "/api/migration-risk.json",
+  "/api/verification.json",
+  "/api/sample.json"
 ];
 
 async function request(port: number, path: string) {

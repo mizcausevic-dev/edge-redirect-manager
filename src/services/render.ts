@@ -21,7 +21,7 @@ function layout(title: string, activePath: string, body: string) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${title}</title>
     <meta name="description" content="Sample edge redirect manager: redirect maps, campaign rewrites, cache classes and migration risk on one page, built on modeled data." />
-    <link rel="canonical" href="https://redirects.kineticgain.com${activePath === "/" ? "/" : `${activePath}/`}" />
+    ${activePath === "/404" ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="https://redirects.kineticgain.com${activePath === "/" ? "/" : `${activePath}/`}" />`}
     <link rel="icon" href="data:," />
     <style>
       :root {
@@ -160,7 +160,7 @@ function layout(title: string, activePath: string, body: string) {
           <div class="brand-mark">ER</div>
           <div>
             <p class="eyebrow">Platform Engineering</p>
-            <h1 class="brand-title">Edge Redirect Manager</h1>
+            <p class="brand-title">Edge Redirect Manager</p>
             <p class="brand-subtitle">Migration-safe routing, campaign continuity, and URL equity protection at the edge.</p>
           </div>
         </div>
@@ -394,6 +394,17 @@ export function renderVerification() {
   return layout("Edge Redirect Manager - Verification", "/verification", `${body}${operatingWorkflowSection()}`);
 }
 
+export function renderNotFound() {
+  const body = `
+    <section class="hero">
+      <p class="eyebrow">404</p>
+      <h1>Page not found.</h1>
+      <p><a href="/">Back to the overview</a></p>
+    </section>`;
+
+  return layout("Page not found | Edge Redirect Manager", "/404", body);
+}
+
 export function renderDocs() {
   const body = `
     <section class="hero">
@@ -418,12 +429,12 @@ export function renderDocs() {
           <p class="eyebrow">API</p>
           <h2 class="section-title">Machine-readable outputs</h2>
           <ul class="clean">
-            <li><code>/api/dashboard/summary</code></li>
-            <li><code>/api/redirect-lane</code></li>
-            <li><code>/api/cache-rules</code></li>
-            <li><code>/api/migration-risk</code></li>
-            <li><code>/api/verification</code></li>
-            <li><code>/api/sample</code></li>
+            <li><a href="/api/dashboard/summary.json"><code>/api/dashboard/summary.json</code></a></li>
+            <li><a href="/api/redirect-lane.json"><code>/api/redirect-lane.json</code></a></li>
+            <li><a href="/api/cache-rules.json"><code>/api/cache-rules.json</code></a></li>
+            <li><a href="/api/migration-risk.json"><code>/api/migration-risk.json</code></a></li>
+            <li><a href="/api/verification.json"><code>/api/verification.json</code></a></li>
+            <li><a href="/api/sample.json"><code>/api/sample.json</code></a></li>
           </ul>
         </article>
       </div>

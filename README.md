@@ -51,12 +51,12 @@ This repo follows the broader Kinetic Gain pattern: turn hidden platform operati
 
 ## API
 
-- `/api/dashboard/summary`
-- `/api/redirect-lane`
-- `/api/cache-rules`
-- `/api/migration-risk`
-- `/api/verification`
-- `/api/sample`
+- `/api/dashboard/summary` (static site: `/api/dashboard/summary.json`)
+- `/api/redirect-lane` (static site: `/api/redirect-lane.json`)
+- `/api/cache-rules` (static site: `/api/cache-rules.json`)
+- `/api/migration-risk` (static site: `/api/migration-risk.json`)
+- `/api/verification` (static site: `/api/verification.json`)
+- `/api/sample` (static site: `/api/sample.json`)
 
 ## Screenshots
 
